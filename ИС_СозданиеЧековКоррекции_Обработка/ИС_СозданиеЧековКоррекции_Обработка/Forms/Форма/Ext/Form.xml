@@ -1,0 +1,776 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
+	<Group>Vertical</Group>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Шапка" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шапка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шапка</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ШапкаРасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<InputField name="ОписаниеКоррекции" id="52">
+					<DataPath>Объект.ОписаниеКоррекции</DataPath>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="ОписаниеКоррекцииКонтекстноеМеню" id="53"/>
+					<ExtendedTooltip name="ОписаниеКоррекцииРасширеннаяПодсказка" id="54"/>
+				</InputField>
+				<InputField name="КассаККМ" id="55">
+					<DataPath>Объект.КассаККМ</DataPath>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="КассаККМКонтекстноеМеню" id="56"/>
+					<ExtendedTooltip name="КассаККМРасширеннаяПодсказка" id="57"/>
+				</InputField>
+				<CheckBoxField name="ПомечатьСкорректированные" id="62">
+					<DataPath>ПомечатьСкорректированные</DataPath>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Допускать пометку на скорректированные чеки</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ContextMenu name="ПомечатьСкорректированныеКонтекстноеМеню" id="63"/>
+					<ExtendedTooltip name="ПомечатьСкорректированныеРасширеннаяПодсказка" id="64"/>
+				</CheckBoxField>
+				<CheckBoxField name="ИсправлятьСкорректированные" id="65">
+					<DataPath>ИсправлятьСкорректированные</DataPath>
+					<ContextMenu name="ИсправлятьСкорректированныеКонтекстноеМеню" id="66"/>
+					<ExtendedTooltip name="ИсправлятьСкорректированныеРасширеннаяПодсказка" id="67"/>
+				</CheckBoxField>
+				<InputField name="ДатаНачала" id="97">
+					<DataPath>ДатаНачала</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата начала отбора чеков</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="ДатаНачалаКонтекстноеМеню" id="98"/>
+					<ExtendedTooltip name="ДатаНачалаРасширеннаяПодсказка" id="99"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ТаблицыЧеков" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Таблицы чеков</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Таблицы чеков</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ТаблицыЧековРасширеннаяПодсказка" id="4"/>
+			<ChildItems>
+				<Table name="ТаблицаЧеков" id="5">
+					<Representation>List</Representation>
+					<RowSelectionMode>Cell</RowSelectionMode>
+					<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<DataPath>ТаблицаЧеков</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="ТаблицаЧековКонтекстноеМеню" id="6"/>
+					<AutoCommandBar name="ТаблицаЧековКоманднаяПанель" id="7">
+						<ChildItems>
+							<Button name="УстановитьПометкуТаблицаЧеков" id="58">
+								<Type>CommandBarButton</Type>
+								<Representation>Picture</Representation>
+								<CommandName>Form.Command.УстановитьПометкуТаблицаЧеков</CommandName>
+								<Picture>
+									<xr:Ref>StdPicture.CheckAll</xr:Ref>
+									<xr:LoadTransparent>true</xr:LoadTransparent>
+								</Picture>
+								<ExtendedTooltip name="УстановитьПометкуТаблицаЧековРасширеннаяПодсказка" id="59"/>
+							</Button>
+							<Button name="УдалитьПометкуТаблицаЧеков" id="60">
+								<Type>CommandBarButton</Type>
+								<Representation>Picture</Representation>
+								<CommandName>Form.Command.УдалитьПометкуТаблицаЧеков</CommandName>
+								<Picture>
+									<xr:Ref>StdPicture.UncheckAll</xr:Ref>
+									<xr:LoadTransparent>true</xr:LoadTransparent>
+								</Picture>
+								<ExtendedTooltip name="УдалитьПометкуТаблицаЧековРасширеннаяПодсказка" id="61"/>
+							</Button>
+							<Button name="ТаблицаЧековЗаполнитьТаблицуЧековСДаты" id="100">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.ЗаполнитьТаблицуЧековСДаты</CommandName>
+								<ExtendedTooltip name="ТаблицаЧековЗаполнитьТаблицуЧековСДатыРасширеннаяПодсказка" id="101"/>
+							</Button>
+						</ChildItems>
+					</AutoCommandBar>
+					<ExtendedTooltip name="ТаблицаЧековРасширеннаяПодсказка" id="8"/>
+					<SearchStringAddition name="ТаблицаЧековСтрокаПоиска" id="9">
+						<AdditionSource>
+							<Item>ТаблицаЧеков</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ТаблицаЧековСтрокаПоискаКонтекстноеМеню" id="10"/>
+						<ExtendedTooltip name="ТаблицаЧековСтрокаПоискаРасширеннаяПодсказка" id="11"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ТаблицаЧековСостояниеПросмотра" id="12">
+						<AdditionSource>
+							<Item>ТаблицаЧеков</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ТаблицаЧековСостояниеПросмотраКонтекстноеМеню" id="13"/>
+						<ExtendedTooltip name="ТаблицаЧековСостояниеПросмотраРасширеннаяПодсказка" id="14"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ТаблицаЧековУправлениеПоиском" id="15">
+						<AdditionSource>
+							<Item>ТаблицаЧеков</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ТаблицаЧековУправлениеПоискомКонтекстноеМеню" id="16"/>
+						<ExtendedTooltip name="ТаблицаЧековУправлениеПоискомРасширеннаяПодсказка" id="17"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<CheckBoxField name="ТаблицаЧековПометка" id="27">
+							<DataPath>ТаблицаЧеков.Пометка</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content> </v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ТаблицаЧековПометкаКонтекстноеМеню" id="28"/>
+							<ExtendedTooltip name="ТаблицаЧековПометкаРасширеннаяПодсказка" id="29"/>
+						</CheckBoxField>
+						<InputField name="ТаблицаЧековЧек" id="18">
+							<DataPath>ТаблицаЧеков.Чек</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ТаблицаЧековЧекКонтекстноеМеню" id="19"/>
+							<ExtendedTooltip name="ТаблицаЧековЧекРасширеннаяПодсказка" id="20"/>
+							<Events>
+								<Event name="OnChange">ТаблицаЧековЧекПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ТаблицаЧековТаблицаНоменклатура" id="21">
+							<DataPath>ТаблицаЧеков.ТаблицаНоменклатура</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Номенклатура чека</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ТаблицаЧековТаблицаНоменклатураКонтекстноеМеню" id="22"/>
+							<ExtendedTooltip name="ТаблицаЧековТаблицаНоменклатураРасширеннаяПодсказка" id="23"/>
+						</InputField>
+						<LabelField name="ТаблицаЧековЧекСкорректирован" id="24">
+							<DataPath>ТаблицаЧеков.ЧекСкорректирован</DataPath>
+							<Enabled>false</Enabled>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ТаблицаЧековЧекСкорректированКонтекстноеМеню" id="25"/>
+							<ExtendedTooltip name="ТаблицаЧековЧекСкорректированРасширеннаяПодсказка" id="26"/>
+						</LabelField>
+						<CheckBoxField name="ТаблицаЧековКоррекцияПробита" id="94">
+							<DataPath>ТаблицаЧеков.КоррекцияПробита</DataPath>
+							<Enabled>false</Enabled>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ТаблицаЧековКоррекцияПробитаКонтекстноеМеню" id="95"/>
+							<ExtendedTooltip name="ТаблицаЧековКоррекцияПробитаРасширеннаяПодсказка" id="96"/>
+						</CheckBoxField>
+					</ChildItems>
+				</Table>
+				<Table name="ТаблицаЧековКорекции" id="30">
+					<Representation>List</Representation>
+					<RowSelectionMode>Cell</RowSelectionMode>
+					<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<DataPath>ТаблицаЧековКорекции</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="ТаблицаЧековКорекцииКонтекстноеМеню" id="31"/>
+					<AutoCommandBar name="ТаблицаЧековКорекцииКоманднаяПанель" id="32"/>
+					<ExtendedTooltip name="ТаблицаЧековКорекцииРасширеннаяПодсказка" id="33"/>
+					<SearchStringAddition name="ТаблицаЧековКорекцииСтрокаПоиска" id="34">
+						<AdditionSource>
+							<Item>ТаблицаЧековКорекции</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ТаблицаЧековКорекцииСтрокаПоискаКонтекстноеМеню" id="35"/>
+						<ExtendedTooltip name="ТаблицаЧековКорекцииСтрокаПоискаРасширеннаяПодсказка" id="36"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ТаблицаЧековКорекцииСостояниеПросмотра" id="37">
+						<AdditionSource>
+							<Item>ТаблицаЧековКорекции</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ТаблицаЧековКорекцииСостояниеПросмотраКонтекстноеМеню" id="38"/>
+						<ExtendedTooltip name="ТаблицаЧековКорекцииСостояниеПросмотраРасширеннаяПодсказка" id="39"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ТаблицаЧековКорекцииУправлениеПоиском" id="40">
+						<AdditionSource>
+							<Item>ТаблицаЧековКорекции</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ТаблицаЧековКорекцииУправлениеПоискомКонтекстноеМеню" id="41"/>
+						<ExtendedTooltip name="ТаблицаЧековКорекцииУправлениеПоискомРасширеннаяПодсказка" id="42"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<InputField name="ТаблицаЧековКорекцииЧекКоррекции" id="43">
+							<DataPath>ТаблицаЧековКорекции.ЧекКоррекции</DataPath>
+							<Enabled>false</Enabled>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ТаблицаЧековКорекцииЧекКоррекцииКонтекстноеМеню" id="44"/>
+							<ExtendedTooltip name="ТаблицаЧековКорекцииЧекКоррекцииРасширеннаяПодсказка" id="45"/>
+						</InputField>
+						<InputField name="ТаблицаЧековКорекцииТипРасчета" id="46">
+							<DataPath>ТаблицаЧековКорекции.ТипРасчета</DataPath>
+							<Enabled>false</Enabled>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ТаблицаЧековКорекцииТипРасчетаКонтекстноеМеню" id="47"/>
+							<ExtendedTooltip name="ТаблицаЧековКорекцииТипРасчетаРасширеннаяПодсказка" id="48"/>
+						</InputField>
+						<InputField name="ТаблицаЧековКорекцииЧекОснование" id="49">
+							<DataPath>ТаблицаЧековКорекции.ЧекОснование</DataPath>
+							<Enabled>false</Enabled>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ТаблицаЧековКорекцииЧекОснованиеКонтекстноеМеню" id="50"/>
+							<ExtendedTooltip name="ТаблицаЧековКорекцииЧекОснованиеРасширеннаяПодсказка" id="51"/>
+						</InputField>
+						<CheckBoxField name="ТаблицаЧековКорекцииЧекПробит" id="91">
+							<DataPath>ТаблицаЧековКорекции.ЧекПробит</DataPath>
+							<Enabled>false</Enabled>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ContextMenu name="ТаблицаЧековКорекцииЧекПробитКонтекстноеМеню" id="92"/>
+							<ExtendedTooltip name="ТаблицаЧековКорекцииЧекПробитРасширеннаяПодсказка" id="93"/>
+						</CheckBoxField>
+					</ChildItems>
+				</Table>
+				<Table name="ТаблицаОшибок" id="72">
+					<Representation>List</Representation>
+					<TitleLocation>Top</TitleLocation>
+					<Enabled>false</Enabled>
+					<RowSelectionMode>Cell</RowSelectionMode>
+					<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<DataPath>ТаблицаОшибок</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Чеки с ошибками</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Перечень ошибочных чеков при создании чеков коррекции</v8:content>
+						</v8:item>
+					</ToolTip>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="ТаблицаОшибокКонтекстноеМеню" id="73"/>
+					<AutoCommandBar name="ТаблицаОшибокКоманднаяПанель" id="74">
+						<Autofill>false</Autofill>
+					</AutoCommandBar>
+					<ExtendedTooltip name="ТаблицаОшибокРасширеннаяПодсказка" id="75"/>
+					<SearchStringAddition name="ТаблицаОшибокСтрокаПоиска" id="76">
+						<AdditionSource>
+							<Item>ТаблицаОшибок</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ТаблицаОшибокСтрокаПоискаКонтекстноеМеню" id="77"/>
+						<ExtendedTooltip name="ТаблицаОшибокСтрокаПоискаРасширеннаяПодсказка" id="78"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ТаблицаОшибокСостояниеПросмотра" id="79">
+						<AdditionSource>
+							<Item>ТаблицаОшибок</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ТаблицаОшибокСостояниеПросмотраКонтекстноеМеню" id="80"/>
+						<ExtendedTooltip name="ТаблицаОшибокСостояниеПросмотраРасширеннаяПодсказка" id="81"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ТаблицаОшибокУправлениеПоиском" id="82">
+						<AdditionSource>
+							<Item>ТаблицаОшибок</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ТаблицаОшибокУправлениеПоискомКонтекстноеМеню" id="83"/>
+						<ExtendedTooltip name="ТаблицаОшибокУправлениеПоискомРасширеннаяПодсказка" id="84"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<InputField name="ТаблицаОшибокДокументОшибки" id="85">
+							<DataPath>ТаблицаОшибок.ДокументОшибки</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ТаблицаОшибокДокументОшибкиКонтекстноеМеню" id="86"/>
+							<ExtendedTooltip name="ТаблицаОшибокДокументОшибкиРасширеннаяПодсказка" id="87"/>
+						</InputField>
+						<InputField name="ТаблицаОшибокОписаниеОшибки" id="88">
+							<DataPath>ТаблицаОшибок.ОписаниеОшибки</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoEditMode>true</AutoEditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ТаблицаОшибокОписаниеОшибкиКонтекстноеМеню" id="89"/>
+							<ExtendedTooltip name="ТаблицаОшибокОписаниеОшибкиРасширеннаяПодсказка" id="90"/>
+						</InputField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Подвал" id="68">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подвал</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подвал</v8:content>
+				</v8:item>
+			</ToolTip>
+			<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+			<Group>HorizontalIfPossible</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ПодвалРасширеннаяПодсказка" id="69"/>
+			<ChildItems>
+				<Button name="СкорректироватьЧеки" id="70">
+					<Type>UsualButton</Type>
+					<DefaultButton>true</DefaultButton>
+					<CommandName>Form.Command.СкорректироватьЧеки</CommandName>
+					<ButtonImportance>Main</ButtonImportance>
+					<ExtendedTooltip name="СкорректироватьЧекиРасширеннаяПодсказка" id="71"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:ExternalDataProcessorObject.ИС_СозданиеЧековКоррекции</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ТаблицаЧеков" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Таблица чеков</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Чек" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Чек</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ЧекККМ</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ТаблицаНоменклатура" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Таблица номенклатура</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>v8:ValueTable</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ЧекСкорректирован" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Чек скорректирован</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Пометка" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Пометка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="КоррекцияПробита" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Чеки коррекции пробиты</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<AdditionalColumns table="ТаблицаЧеков.ТаблицаНоменклатура">
+					<Column name="Номенклатура" id="1">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Номенклатура</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>cfg:CatalogRef.Номенклатура</v8:Type>
+						</Type>
+					</Column>
+					<Column name="КодМаркировки" id="2">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Код маркировки</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:string</v8:Type>
+							<v8:StringQualifiers>
+								<v8:Length>0</v8:Length>
+								<v8:AllowedLength>Variable</v8:AllowedLength>
+							</v8:StringQualifiers>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+			</Columns>
+		</Attribute>
+		<Attribute name="ТаблицаЧековКорекции" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Таблица чеков корекции</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ЧекКоррекции" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Чек коррекции</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ЧекКоррекции</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ТипРасчета" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип расчета</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ВидыОперацийЧекККМ</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ЧекОснование" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Чек основание</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ЧекККМ</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ЧекПробит" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Чек пробит</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ПомечатьСкорректированные" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Помечать скорректированные</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ИсправлятьСкорректированные" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Исправлять скорректированные</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТаблицаОшибок" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Таблица ошибок</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ДокументОшибки" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Документ ошибки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ЧекККМ</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ОписаниеОшибки" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Описание ошибки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ДатаНачала" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата начала</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ТаблицаЧековКорекцииЧекКоррекции</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ТаблицаЧековКорекцииТипРасчета</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ТаблицаЧековКорекцииЧекОснование</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ТаблицаЧековКорекции</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ТаблицаЧековКорекции.ТипРасчета</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ВидыОперацийЧекККМ.Продажа</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#00FF00</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ТаблицаЧековКорекцииЧекКоррекции</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ТаблицаЧековКорекцииТипРасчета</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ТаблицаЧековКорекцииЧекОснование</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ТаблицаЧековКорекции.ТипРасчета</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ВидыОперацийЧекККМ.Возврат</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">0:b9627855-6773-4a59-b7d3-f9e2e565cd9e</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ТаблицаЧековПометка</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ТаблицаЧековЧек</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ТаблицаЧековТаблицаНоменклатура</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ТаблицаЧековЧекСкорректирован</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ТаблицаЧеков.ЧекСкорректирован</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">0:99ff0ca5-ef5a-493a-8c86-7c1d552aa1af</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Доступность</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="УстановитьПометкуТаблицаЧеков" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить пометку таблица чеков</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить пометку таблица чеков</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УстановитьПометкуТаблицаЧеков</Action>
+		</Command>
+		<Command name="УдалитьПометкуТаблицаЧеков" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить пометку таблица чеков</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить пометку таблица чеков</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УдалитьПометкуТаблицаЧеков</Action>
+		</Command>
+		<Command name="СкорректироватьЧеки" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Скорректировать чеки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Скорректировать чеки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СкорректироватьЧеки</Action>
+		</Command>
+		<Command name="ЗаполнитьТаблицуЧековСДаты" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить таблицу чеков с даты</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить таблицу чеков с даты</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьТаблицуЧековСДаты</Action>
+		</Command>
+	</Commands>
+</Form>
